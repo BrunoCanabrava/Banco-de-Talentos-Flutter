@@ -8,10 +8,10 @@ Versão mobile/web do projeto **Banco de Talentos**, construída com Flutter e c
 - Filtros por categoria e bairro, com paginação ("Ver mais")
 - Login por e-mail + senha e cadastro por link mágico
 - **Moderação**: fila de prestadores e vagas pendentes, com aprovar/reprovar (motivo obrigatório) — botão disponível só para quem tem `papel = 'admin'` no `profiles`
+- **Meu espaço**: perfil do prestador (com foto) e publicação/gerenciamento de vagas — criar, pausar, encerrar e excluir; administradores veem as duas áreas em abas
+- Exclusão de conta e dados via RPC `excluir_minha_conta`
 - Tema claro/escuro
 - Interface Material 3 com a paleta azul do projeto original
-
-O perfil do prestador e a publicação de vagas ainda estão apenas na versão web.
 
 ## Como rodar
 
@@ -59,8 +59,9 @@ lib/
   theme.dart               temas claro/escuro
   models/listing.dart      modelos Categoria e Listing
   models/moderation.dart   modelo da fila de moderação
-  services/repository.dart consultas e ações de moderação
-  screens/                 login, sessão, busca e moderação
+  models/meu_espaco.dart   perfil e registros do próprio usuário
+  services/repository.dart consultas, moderação e Meu espaço
+  screens/                 login, sessão, busca, moderação e Meu espaço
   widgets/listing_card.dart cartão de resultado com link do WhatsApp
 ```
 

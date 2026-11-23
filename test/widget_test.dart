@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:banco_de_talentos/models/listing.dart';
+import 'package:banco_de_talentos/models/meu_espaco.dart';
 import 'package:banco_de_talentos/models/moderation.dart';
 
 void main() {
@@ -40,5 +41,38 @@ void main() {
     expect(item.tipoLabel, 'Vaga');
     expect(item.status, 'pendente');
     expect(item.categoriaNome, 'Diarista');
+  });
+
+  test('converte o papel do usuario para a area correta', () {
+    final perfil = MeuPerfil.fromJson({
+      'papel': 'contratante',
+      'nome': 'João',
+    });
+
+    expect(perfil.papel, 'contratante');
+    expect(perfil.nome, 'João');
+  });
+
+  test('converte registro proprio com categoria, status e motivo', () {
+    final registro = MeuRegistro.fromJson(
+      {
+        'id': 'prestador-1',
+        'nome': 'Maria da Silva',
+        'categoria_id': 3,
+        'descricao': 'Diarista',
+        'bairro': 'Centro',
+        'cidade': 'Belo Horizonte',
+        'whatsapp': '31999999999',
+        'status': 'reprovado',
+        'motivo_reprovacao': 'Faltou o WhatsApp',
+        'categorias': {'nome': 'Diarista'},
+      },
+      tipo: ListingType.prestadores,
+    );
+
+    expect(registro.titulo, 'Maria da Silva');
+    expect(registro.categoriaId, 3);
+    expect(registro.status, 'reprovado');
+    expect(registro.motivoReprovacao, 'Faltou o WhatsApp');
   });
 }

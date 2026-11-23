@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../config.dart';
 import '../models/listing.dart';
 import 'admin_screen.dart';
+import 'meu_espaco_screen.dart';
 import '../services/repository.dart';
 import '../widgets/listing_card.dart';
 
@@ -113,6 +114,18 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Banco de Talentos'),
         actions: [
+          IconButton(
+            tooltip: 'Meu espaço',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => MeuEspacoScreen(
+                  themeMode: widget.themeMode,
+                  onThemeChanged: widget.onThemeChanged,
+                ),
+              ),
+            ),
+            icon: const Icon(Icons.person_outline),
+          ),
           if (widget.ehAdmin)
             IconButton(
               tooltip: 'Moderação',

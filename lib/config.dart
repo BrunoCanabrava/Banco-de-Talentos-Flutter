@@ -7,4 +7,4 @@ const String supabasePublishableKey =
 /// Mesmo tamanho de página usado pela busca do site original.
 const int pageSize = 10;
 
-const String appVersion = '1.1.0';
+const String appVersion = '1.2.0';
