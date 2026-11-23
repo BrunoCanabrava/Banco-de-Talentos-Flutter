@@ -7,10 +7,11 @@ Versão mobile/web do projeto **Banco de Talentos**, construída com Flutter e c
 - Busca de **profissionais** e **vagas** aprovados
 - Filtros por categoria e bairro, com paginação ("Ver mais")
 - Login por e-mail + senha e cadastro por link mágico
+- **Moderação**: fila de prestadores e vagas pendentes, com aprovar/reprovar (motivo obrigatório) — botão disponível só para quem tem `papel = 'admin'` no `profiles`
 - Tema claro/escuro
 - Interface Material 3 com a paleta azul do projeto original
 
-A moderação (painel admin), o perfil do prestador e a publicação de vagas ainda estão apenas na versão web.
+O perfil do prestador e a publicação de vagas ainda estão apenas na versão web.
 
 ## Como rodar
 
@@ -44,8 +45,9 @@ lib/
   main.dart                inicialização do Supabase e do tema
   theme.dart               temas claro/escuro
   models/listing.dart      modelos Categoria e Listing
-  services/repository.dart consultas ao Supabase
-  screens/                 login, proteção de sessão e busca
+  models/moderation.dart   modelo da fila de moderação
+  services/repository.dart consultas e ações de moderação
+  screens/                 login, sessão, busca e moderação
   widgets/listing_card.dart cartão de resultado com link do WhatsApp
 ```
 

@@ -3,17 +3,20 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config.dart';
 import '../models/listing.dart';
+import 'admin_screen.dart';
 import '../services/repository.dart';
 import '../widgets/listing_card.dart';
 
 class HomeScreen extends StatefulWidget {
   final ThemeMode themeMode;
   final ValueChanged<ThemeMode> onThemeChanged;
+  final bool ehAdmin;
 
   const HomeScreen({
     super.key,
     required this.themeMode,
     required this.onThemeChanged,
+    this.ehAdmin = false,
   });
 
   @override
@@ -110,6 +113,19 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Banco de Talentos'),
         actions: [
+          if (widget.ehAdmin)
+            IconButton(
+              tooltip: 'Moderação',
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => AdminScreen(
+                    themeMode: widget.themeMode,
+                    onThemeChanged: widget.onThemeChanged,
+                  ),
+                ),
+              ),
+              icon: const Icon(Icons.admin_panel_settings_outlined),
+            ),
           IconButton(
             tooltip: 'Alternar tema',
             onPressed: _alternarTema,
