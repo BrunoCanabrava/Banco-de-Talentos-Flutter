@@ -31,6 +31,19 @@ python -m http.server 8080 --directory build\web
 
 Abra `http://localhost:8080`.
 
+### Testar no celular (mesma rede Wi-Fi)
+
+O build é só web, então o celular abre o app no navegador — não precisa de APK.
+
+1. Rode `flutter build web --release` e depois `.\serve-web.ps1`.
+2. Descubra o IP do computador com `ipconfig` (no exemplo abaixo: `192.168.15.13`).
+3. No celular, na **mesma rede**, abra no Chrome:
+   - `http://192.168.15.13:8080` — perfil comum
+   - `http://192.168.15.13:8081` — admin (botão **Moderação**)
+4. Opcional: no menu do Chrome, **Adicionar à tela inicial**, para abrir como app.
+
+O computador precisa ficar ligado com os servidores rodando. Se o IP mudar, use o novo valor mostrado pelo `ipconfig`. Para login por link mágico, os endereços acima precisam estar em **Supabase → Authentication → URL Configuration → Redirect URLs** (já adicionados neste projeto).
+
 ## Configuração
 
 As credenciais do Supabase (URL e chave **publishable**) ficam em `lib/config.dart`. A chave é pública por design: as regras de acesso estão no RLS do Supabase.
